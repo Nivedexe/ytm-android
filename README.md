@@ -5,11 +5,11 @@
   <p>Built in Kotlin with Jetpack Compose and Media3 / ExoPlayer. No WebView wrapper player, a 14.4 MiB APK, offline downloads, and native car integration.</p>
 
   <p>
-    <a href="https://github.com/Nivedexe/ytm-android/releases/latest"><img src="https://img.shields.io/badge/release-v6.0-ff4e45?style=flat-square" alt="Release v6.0"></a>
-    <a href="https://github.com/Nivedexe/ytm-android/releases/latest"><img src="https://img.shields.io/badge/download-APK-ff4e45?style=flat-square&logo=android&logoColor=white" alt="Download APK"></a>
-    <img src="https://img.shields.io/badge/platform-Android%208.0%2B%20%7C%20Android%20Auto-333?style=flat-square" alt="Platforms: Android 8.0+ | Android Auto">
-    <img src="https://img.shields.io/badge/APK%20size-14.4%20MiB-333?style=flat-square" alt="APK size: 14.4 MiB">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-333?style=flat-square" alt="License: GPL-3.0"></a>
+    <a href="https://github.com/Nivedexe/ytm-android/releases/latest"><img src="docs/badges/release.svg" alt="Release v6.0"></a>
+    <a href="https://github.com/Nivedexe/ytm-android/releases/latest"><img src="docs/badges/download.svg" alt="Download APK"></a>
+    <img src="docs/badges/platform.svg" alt="Platforms: Android 8.0+ | Android Auto">
+    <img src="docs/badges/apk-size.svg" alt="APK size: 14.4 MiB">
+    <a href="LICENSE"><img src="docs/badges/license.svg" alt="License: GPL-3.0"></a>
   </p>
 
   <p>
