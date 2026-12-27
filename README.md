@@ -23,11 +23,9 @@
   </p>
 </div>
 
-<!-- Once screenshots are captured on device, place hero.webp and features.webp in docs/screenshots/ and uncomment:
 <p align="center">
-  <img src="docs/screenshots/hero.webp" alt="YTM Mobile Now Playing with Liquid Glass UI, synced lyrics, and Home feed" width="100%">
+  <img src="docs/screenshots/hero.jpg" alt="YTM Mobile showing Now Playing, Home feed with Liquid Glass dock, word-synced karaoke lyrics, and Up Next queue with radio mood chips" width="100%">
 </p>
--->
 
 ## Why YTM Mobile
 
@@ -104,10 +102,12 @@ Many mobile clients wrap the YouTube Music website inside a browser shell. **YTM
 
 ## Screenshots
 
-*Screenshot gallery coming soon — planned showcase (`docs/screenshots/`):*
-- **Hero showcase:** Now Playing (Liquid Glass + Karaoke Lyrics) alongside Home Feed & Mini Dock
-- **Android Auto:** Car head-unit Launcher, Home/Playlists/Library/Downloads tabs & Voice Search
-- **Settings & Importer:** Spotify URL / PKCE / CSV Playlist Importer, 5-Band Equalizer & Theme picker
+1. **Now Playing:** Dynamic album-artwork backdrop, visualizer, Like/Dislike/Lyrics/Comments frosted pills, capsule scrubber, and Liquid Glass bottom tray.
+2. **Home Feed:** Personalized Mixes & Listen Again grid with the single-row floating Liquid Glass navigation dock + mini player.
+3. **Karaoke Lyrics:** Word-by-word animated sweep synced lyrics with inline timing offset (`-0.2s` / `+0.0s` / `+0.2s`) and `S / M / L` font size selector.
+4. **Up Next & Queue:** Drag-to-reorder queue tracks and persistent radio mood chips (`All`, `Familiar`, `Popular`, `Discover`, `Deep cuts`).
+
+<sub>*Android Auto car screen & Settings showcase captures coming soon in `docs/screenshots/`.*</sub>
 
 ## Installation
 
