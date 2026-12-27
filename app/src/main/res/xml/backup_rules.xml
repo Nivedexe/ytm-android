@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="ytm_auth.xml" />
+    <exclude domain="sharedpref" path="ytm_spotify_auth.xml" />
+    <exclude domain="file" path="downloads.json" />
+    <exclude domain="file" path="ytm_downloads" />
+    <exclude domain="external" path="Music/ytm_downloads" />
+</full-backup-content>

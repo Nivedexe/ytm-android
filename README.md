@@ -31,7 +31,7 @@
 
 Many mobile clients wrap the YouTube Music website inside a browser shell. **YTM Mobile** renders its UI natively in **Jetpack Compose** and streams audio directly through **Media3 / ExoPlayer** and `InnerTubeClient`, keeping the APK compact and enabling native background playback, offline audio storage, DSP effects, and full **Android Auto** head-unit browsing.
 
-| Capability | YTM Mobile (`v6.0`) | YouTube Music (Mobile Browser) | WebView Wrapper Apps |
+| Capability | YTM Mobile (`v6.1`) | YouTube Music (Mobile Browser) | WebView Wrapper Apps |
 | --- | --- | --- | --- |
 | Release APK size | **14.4 MiB** | Browser runtime | Varies (bundled web assets) |
 | Rendering UI | Native Jetpack Compose | DOM / Browser | Browser / WebView |
@@ -114,11 +114,11 @@ Many mobile clients wrap the YouTube Music website inside a browser shell. **YTM
 Download the latest release APK from [GitHub Releases](https://github.com/Nivedexe/ytm-android/releases/latest).
 
 <details open>
-<summary><b>Android APK (`v6.0`)</b></summary>
+<summary><b>Android APK (`v6.1`)</b></summary>
 
-1. Download `YTM-Mobile-6.0.apk` from [Releases](https://github.com/Nivedexe/ytm-android/releases/tag/v6.0).
-2. Verify SHA-256 (optional): `46F7F77737605A764C7F525E3E20E4A50F2D1F450EC50AAB48D77D898CFEEF2D`.
-3. Open the APK on Android 8.0+ (`minSdk 26`) and allow installation from your browser/file manager if prompted.
+1. Download `YTM-Mobile-6.1.apk` from [Releases](https://github.com/Nivedexe/ytm-android/releases/tag/v6.1).
+2. Verify SHA-256 (optional): `912CFB810A8C28E2FE98344B86EDE6C505C9C38EF22566EE2F3C54A743ED18A1`.
+3. Open the APK on Android 8.0+ (`minSdk 26`) and allow installation from your browser/file manager if prompted. If upgrading from the older debug-signed `v6.0` APK, uninstall `v6.0` once first.
 4. *(For Android Auto)* Enable **Unknown sources** inside Android Auto **Developer settings**.
 
 </details>
@@ -144,8 +144,8 @@ cd ytm-android
 ```
 
 1. Ensure `ANDROID_HOME` (or `sdk.dir` in `local.properties`) points to your Android SDK.
-2. *(Optional)* Add `SPOTIFY_CLIENT_ID=<your-spotify-client-id>` to `local.properties` if building with Spotify OAuth PKCE enabled (not required for Spotify URL or CSV import; see [SPOTIFY_IMPORT_SETUP.md](SPOTIFY_IMPORT_SETUP.md)).
-3. Run the JVM unit test suite (`68` tests across `19` suites) and build the release APK:
+2. *(Optional)* Add `SPOTIFY_CLIENT_ID` and release signing properties (`RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) to `local.properties` or environment variables to sign release builds.
+3. Run the JVM unit test suite (`71` tests across `20` suites) and build the release APK:
 
 ```bash
 ./gradlew testDebugUnitTest assembleRelease
@@ -162,7 +162,8 @@ Output APK is written to `app/build/outputs/apk/release/app-release.apk`.
 ## Notes & Privacy
 
 - All browsing, playback, and library calls talk directly to YouTube Music (`music.youtube.com` / `www.youtube.com` InnerTube APIs) from your device.
-- Google cookies and Spotify OAuth tokens (when used) are stored locally in Android private preferences / Keystore-backed storage and are never sent to third-party servers.
+- Google session cookies and Spotify OAuth tokens (when used) are encrypted with **AndroidKeyStore AES-256-GCM**, excluded from Android cloud backups and device transfers (`backup_rules.xml` / `data_extraction_rules.xml`), and never sent to third-party servers.
+- Official APK releases are signed with a private 4096-bit RSA release keystore (never the debug key).
 - This is an unofficial open-source YouTube Music client; upstream API changes on YouTube Music or third-party link/lyrics services can affect availability.
 
 ## Contributing

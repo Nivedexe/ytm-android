@@ -1396,7 +1396,7 @@ private fun SettingsDetailContent(
                     DesktopGlassPanel {
                         Text("YTM Mobile", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                         Spacer(modifier = Modifier.height(4.dp))
-                        Text("Version 6.0 • Native Android (Kotlin + Jetpack Compose + Media3 + Android Auto)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("Version 6.1 • Native Android (Kotlin + Jetpack Compose + Media3 + Android Auto)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
                             "Inspired by ytm-rs (GPL-3.0). No Electron, no telemetry, direct YouTube Music InnerTube browsing, visionOS/iOS Producer audio streams, synced lyrics, SponsorBlock, and offline downloads.",

@@ -17,6 +17,23 @@ val spotifyClientId = (
         ?: ""
     ).replace("\\", "\\\\").replace("\"", "\\\"")
 
+fun resolveReleaseProp(key: String): String {
+    return providers.gradleProperty(key).orNull?.trim()
+        ?: localProps.getProperty(key)?.trim()
+        ?: System.getenv(key)?.trim()
+        ?: ""
+}
+
+val releaseStoreFilePath = resolveReleaseProp("RELEASE_STORE_FILE")
+val releaseStorePassword = resolveReleaseProp("RELEASE_STORE_PASSWORD")
+val releaseKeyAlias = resolveReleaseProp("RELEASE_KEY_ALIAS")
+val releaseKeyPassword = resolveReleaseProp("RELEASE_KEY_PASSWORD")
+val hasReleaseSigning = releaseStoreFilePath.isNotEmpty() &&
+    releaseStorePassword.isNotEmpty() &&
+    releaseKeyAlias.isNotEmpty() &&
+    releaseKeyPassword.isNotEmpty() &&
+    file(releaseStoreFilePath).exists()
+
 android {
     namespace = "com.ytmandroid.app"
     compileSdk = 35
@@ -25,16 +42,29 @@ android {
         applicationId = "com.ytmandroid.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 22
-        versionName = "6.0"
+        versionCode = 23
+        versionName = "6.1"
         buildConfigField("String", "SPOTIFY_CLIENT_ID", "\"$spotifyClientId\"")
         buildConfigField("String", "SPOTIFY_REDIRECT_URI", "\"ytmmobile://spotify-callback\"")
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStoreFilePath)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

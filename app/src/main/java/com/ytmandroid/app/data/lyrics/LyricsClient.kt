@@ -56,7 +56,7 @@ data class LyricsData(
 object LyricsClient {
     private const val UNISON_URL = "https://unison.betterlyrics.org/lyrics"
     private const val LRCLIB_URL = "https://lrclib.net/api/search"
-    private const val LYRICS_UA = "ytm-android/6.0 (https://github.com/Nivedexe/ytm-android)"
+    private const val LYRICS_UA = "ytm-android/6.1 (https://github.com/Nivedexe/ytm-android)"
 
     private val json = Json { ignoreUnknownKeys = true }
     private val cache: MutableMap<String, LyricsData> = Collections.synchronizedMap(
